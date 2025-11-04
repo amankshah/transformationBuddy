@@ -1,0 +1,94 @@
+## Prompt for AI Agent: Flutter Body Transformation Tracker App
+
+**Create a Flutter mobile app for body transformation tracking with the following features:**
+
+### 1. Body Transformation Photo Tracker
+
+**Core functionality:**
+- Let users add unlimited body elements/parts to track (e.g., "Front View", "Side View", "Arms", "Legs", etc.)
+- Each element has its own profile/section with its photo history
+
+**Camera & Photo Alignment:**
+- Tapping an element profile opens the camera
+- Show an overlay of the last captured image for that element (semi-transparent) to align the current shot
+- If no previous image exists, show "Take First Image" instruction/text
+- Allow users to capture photos aligned with the overlay
+
+**Photo Management:**
+- Store all photos per element chronologically
+- Generate and display a GIF or short video compilation of all photos for a selected element
+- Allow viewing individual photos in chronological order
+
+**Future enhancement (mention in architecture):**
+- Plan for Google Drive backup integration to save images and records
+
+### 2. Data Record Tracker
+
+**Parameter Management:**
+- Let users add unlimited custom parameters (e.g., "Weight", "Body Fat %", "Chest Size", "Workout Duration", etc.)
+- Support parameter editing (name, unit of measurement) at any time
+- Allow deleting parameters
+
+**Data Entry:**
+- Let users add data entries for each parameter
+- Frequency options: Hour, Day, Week, Month
+- Store timestamped entries per parameter
+
+**Visualization:**
+- Provide clear graphs/charts for each parameter:
+  - Line charts showing trends over time
+  - Support for different frequency intervals
+  - Interactive charts (zoom, pan, date range selection)
+  - Display stats (min, max, average, recent trends)
+
+### Technical Requirements
+
+**Flutter:**
+- Use Flutter with null safety
+- Follow Material Design 3
+- Support Android and iOS
+- Use local storage (SQLite/Hive) for data persistence
+- Use `camera` package for camera functionality
+- Use `image_picker` for image selection if needed
+- Use `image` package for image processing and overlay creation
+- Use `flutter_charts` or `fl_chart` for data visualization
+- Use `image_gallery` or similar for photo viewing
+- Use `video_player` or `ffmpeg` for GIF/video generation
+
+**Architecture:**
+- Clean architecture or MVVM pattern
+- State management: Provider, Riverpod, or Bloc
+- Separate repositories for photo tracking and data tracking
+- Camera service for photo capture with overlay
+- Image processing service for GIF/video generation
+
+**UI/UX:**
+- Modern, intuitive interface
+- Smooth navigation between sections
+- Clear visual feedback during photo capture
+- Responsive design for different screen sizes
+- Dark mode support
+
+**Data Model:**
+- BodyElement model (id, name, photos[], createdAt, updatedAt)
+- TrackingParameter model (id, name, unit, frequency, entries[])
+- DataEntry model (id, parameterId, value, timestamp)
+
+### Deliverables
+
+1. Complete Flutter project structure
+2. Working camera with overlay functionality
+3. Photo management and GIF/video generation
+4. Data tracking with custom parameters
+5. Interactive charts/graphs
+6. Local data persistence
+7. Clean, maintainable code with comments
+
+### Additional Notes
+
+- Ensure proper error handling for camera permissions
+- Optimize image storage (consider compression)
+- Handle edge cases (no photos, no data entries, etc.)
+- Make the app performant even with many photos/entries
+
+**Start building this Flutter app with all the features described above. Use best practices and create a production-ready application.**
