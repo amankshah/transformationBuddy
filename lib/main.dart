@@ -1,49 +1,43 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:permission_handler/permission_handler.dart';
-import 'services/storage_service.dart';
-import 'services/camera_service.dart';
-import 'providers/theme_provider.dart';
-import 'screens/home_screen.dart';
-import 'theme/app_theme.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:transformation_buddy/core/services/storage_service.dart';
+import 'package:transformation_buddy/core/theme/app_theme.dart';
+import 'package:transformation_buddy/features/home/presentation/screens/home_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  // Initialize storage
+  
+  // Initialize Hive
+  await Hive.initFlutter();
   await StorageService.init();
-
-  // Initialize camera
-  final cameraService = CameraService();
-  await cameraService.initializeCameras();
-
-  // Request permissions
-  await _requestPermissions();
-
-  runApp(const ProviderScope(child: MyApp()));
+  
+  // Set preferred orientations
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
+  
+  runApp(
+    const ProviderScope(
+      child: TransformationBuddyApp(),
+    ),
+  );
 }
 
-Future<void> _requestPermissions() async {
-  await Permission.camera.request();
-  await Permission.storage.request();
-  await Permission.photos.request();
-}
-
-class MyApp extends ConsumerWidget {
-  const MyApp({super.key});
+class TransformationBuddyApp extends ConsumerWidget {
+  const TransformationBuddyApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final themeMode = ref.watch(themeModeProvider);
-
     return MaterialApp(
       title: 'Transformation Buddy',
       debugShowCheckedModeBanner: false,
-      themeMode: themeMode,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.system,
       home: const HomeScreen(),
     );
   }
 }
-
